@@ -58,7 +58,7 @@ export function HomePage() {
             <img
               src="/products/hero.jpg"
               alt="میز خانه با ترشی، لواشک، شیرینی و پارچهٔ دست‌باف"
-              className="size-24 shrink-0 rounded-2xl border border-line object-cover lg:hidden"
+              className="size-24 shrink-0 rounded-2xl border border-line object-cover lg:hidden drift-in"
             />
             <div className="min-w-0">
               <p className="text-sm text-moss">بازار خانگی، نه ویترین فروشگاهی</p>
@@ -68,7 +68,7 @@ export function HomePage() {
             </div>
           </div>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-            ترشی، شیرینی، عطاری، زیور و پارچهٔ دست‌ساز. آگهی‌ات را می‌گذاری؛ خریدار شماره‌ات را می‌بیند و
+            ترشی، شیرینی، عطاری، زیورآلات و پارچهٔ دست‌ساز. آگهی‌ات را می‌گذاری؛ خریدار شماره‌ات را می‌بیند و
             مستقیم با خودت حرف می‌زند.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -96,7 +96,7 @@ export function HomePage() {
           <img
             src="/products/hero.jpg"
             alt="میز خانه با ترشی، لواشک، شیرینی و پارچهٔ دست‌باف"
-            className="aspect-[16/10] w-full rounded-3xl border border-line object-cover"
+            className="aspect-[16/10] w-full rounded-3xl border border-line object-cover drift-in"
           />
           <figcaption className="mt-2 text-sm text-muted">
             میز کارِ خانه؛ خوراکی و دست‌ساز کنار هم، نه در قفسهٔ فروشگاه.
@@ -176,10 +176,11 @@ export function HomePage() {
           </div>
         ) : (
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((listing) => (
+            {visible.map((listing, index) => (
               <ListingCard
                 key={listing.id}
                 listing={listing}
+                delay={Math.min(index, 6) * 70}
                 seller={users.find((user) => user.id === listing.sellerId)}
               />
             ))}
@@ -222,7 +223,7 @@ function FilterChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "min-h-11 shrink-0 rounded-full border px-4",
+        "chip min-h-11 shrink-0 rounded-full border px-4",
         active ? "border-ink bg-ink text-surface" : "border-line bg-surface text-ink",
       )}
     >

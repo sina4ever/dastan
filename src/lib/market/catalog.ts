@@ -2,7 +2,7 @@ export const CATEGORIES = [
   { id: "torshi", label: "ترشی و شور" },
   { id: "sweet", label: "شیرینی و مربا" },
   { id: "herbal", label: "عطاری و دم‌نوش" },
-  { id: "jewel", label: "زیور دست‌ساز" },
+  { id: "jewel", label: "زیورآلات دست‌ساز" },
   { id: "textile", label: "پارچه و بافت" },
   { id: "home", label: "خانه و سرامیک" },
 ] as const;

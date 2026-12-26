@@ -63,7 +63,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2">
-            <span className="size-2.5 rounded-full bg-clay" aria-hidden />
+            <span className="logo-dot size-2.5 rounded-full bg-clay" aria-hidden />
             <span className="font-display text-3xl leading-none">دستان</span>
           </Link>
           <div className="hidden min-w-0 flex-1 md:block">

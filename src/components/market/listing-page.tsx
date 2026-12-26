@@ -117,7 +117,7 @@ export function ListingPage() {
 
       <div className="mt-4 grid items-start gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <div className="overflow-hidden rounded-3xl border border-line bg-surface">
+          <div className="drift-in overflow-hidden rounded-3xl border border-line bg-surface">
             <img
               src={listing.image}
               alt={listing.title}
@@ -173,7 +173,7 @@ export function ListingPage() {
             ) : null}
 
             {phoneVisible ? (
-              <div className="mt-4">
+              <div className="rise-in mt-4">
                 <p className="text-sm text-muted">{mine ? "شمارهٔ خودت" : "شمارهٔ سازنده"}</p>
                 <p className="mt-1 text-2xl font-semibold tabular-nums" dir="ltr">
                   {formatPhone(seller.phone)}

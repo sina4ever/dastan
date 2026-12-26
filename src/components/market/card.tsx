@@ -7,12 +7,21 @@ import { useMarket } from "@/lib/market/store";
 import type { Listing, User } from "@/lib/market/types";
 import { cn } from "@/lib/cn";
 
-export function ListingCard({ listing, seller }: { listing: Listing; seller?: User }) {
+export function ListingCard({
+  listing,
+  seller,
+  delay = 0,
+}: {
+  listing: Listing;
+  seller?: User;
+  delay?: number;
+}) {
   const saved = useMarket((state) => state.savedIds.includes(listing.id));
   const toggleSaved = useMarket((state) => state.toggleSaved);
 
   return (
-    <article className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+    <div className="rise-in" style={{ animationDelay: `${delay}ms` }}>
+    <article className="card-lift relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
       <button
         type="button"
         aria-pressed={saved}
@@ -43,6 +52,7 @@ export function ListingCard({ listing, seller }: { listing: Listing; seller?: Us
         </span>
       </Link>
     </article>
+    </div>
   );
 }
 
