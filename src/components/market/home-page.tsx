@@ -52,17 +52,26 @@ export function HomePage() {
 
   return (
     <div>
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 md:py-14 lg:grid-cols-2">
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-4 px-4 py-4 sm:px-6 sm:py-6 lg:grid-cols-2 lg:gap-8 lg:py-6">
         <div>
-          <p className="text-sm text-moss">بازار خانگی، نه ویترین فروشگاهی</p>
-          <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">
-            هر چیزی که توی خانه درست می‌کنی، این‌جا یک ویترین دارد.
-          </h1>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+          <div className="flex items-start gap-3">
+            <img
+              src="/products/hero.jpg"
+              alt="میز خانه با ترشی، لواشک، شیرینی و پارچهٔ دست‌باف"
+              className="size-24 shrink-0 rounded-2xl border border-line object-cover lg:hidden"
+            />
+            <div className="min-w-0">
+              <p className="text-sm text-moss">بازار خانگی، نه ویترین فروشگاهی</p>
+              <h1 className="mt-1 font-display text-[1.55rem] leading-[1.25] sm:mt-2 sm:text-4xl lg:text-[2.6rem] lg:leading-tight">
+                هر چیزی که توی خانه درست می‌کنی، این‌جا یک ویترین دارد.
+              </h1>
+            </div>
+          </div>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
             ترشی، شیرینی، عطاری، زیور و پارچهٔ دست‌ساز. آگهی‌ات را می‌گذاری؛ خریدار شماره‌ات را می‌بیند و
             مستقیم با خودت حرف می‌زند.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             <Link href={postHref()} className={btnPrimary}>
               ثبت آگهی
             </Link>
@@ -70,32 +79,32 @@ export function HomePage() {
               دیدن ویترین
             </a>
           </div>
-          <ul className="mt-8 grid gap-3 border-t border-line pt-6 sm:grid-cols-3">
+          <ul className="mt-3 grid grid-cols-3 gap-2 border-t border-line pt-3">
             {[
               ["مستقیم", "شمارهٔ سازنده، بدون واسطه"],
               ["بدون پرداخت", "سبد و درگاه این‌جا نیست"],
               ["فقط خانگی", "دست‌ساز، خوراکی، کارِ خانه"],
             ].map(([title, body]) => (
-              <li key={title}>
-                <p className="font-medium">{title}</p>
-                <p className="mt-1 text-sm text-muted">{body}</p>
+              <li key={title} className="min-w-0">
+                <p className="text-sm font-medium leading-tight">{title}</p>
+                <p className="mt-1 text-[11px] leading-snug text-muted sm:text-sm">{body}</p>
               </li>
             ))}
           </ul>
         </div>
-        <figure>
+        <figure className="hidden lg:block">
           <img
             src="/products/hero.jpg"
             alt="میز خانه با ترشی، لواشک، شیرینی و پارچهٔ دست‌باف"
-            className="aspect-video w-full rounded-3xl border border-line object-cover"
+            className="aspect-[16/10] w-full rounded-3xl border border-line object-cover"
           />
-          <figcaption className="mt-3 text-sm text-muted">
+          <figcaption className="mt-2 text-sm text-muted">
             میز کارِ خانه؛ خوراکی و دست‌ساز کنار هم، نه در قفسهٔ فروشگاه.
           </figcaption>
         </figure>
       </section>
 
-      <section id="vitrin" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 sm:px-6">
+      <section id="vitrin" className="mx-auto w-full max-w-6xl scroll-mt-36 px-4 sm:px-6">
         <div className="stall-row -mx-4 flex gap-2 overflow-x-auto px-4 pb-3 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
           <FilterChip active={search.cat === "all"} onClick={() => patch({ cat: "all" })}>
             همه
@@ -111,7 +120,7 @@ export function HomePage() {
           ))}
         </div>
 
-        <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-3 grid grid-cols-2 gap-2">
           <label className="block min-w-0 flex-1">
             <span className="mb-1 block text-sm text-muted">شهر</span>
             <select
@@ -141,7 +150,7 @@ export function HomePage() {
           </label>
         </div>
 
-        <p className="mt-5 text-sm text-muted">
+        <p className="mt-3 text-sm text-muted">
           {new Intl.NumberFormat("fa-IR").format(visible.length)} آگهی
           {search.cat !== "all" ? ` در ${categoryLabel(search.cat)}` : ""}
           {search.city !== "all" ? `، ${search.city}` : ""}

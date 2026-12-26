@@ -1,7 +1,8 @@
 "use client";
 
 import { Search, UserRound } from "lucide-react";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { btnPrimary } from "@/lib/market/catalog";
 import { homeHref } from "@/lib/market/hrefs";
 import { Link, useAppRouter } from "@/lib/market/nav";
@@ -16,11 +17,20 @@ export function MarketBoot() {
 
 function HeaderSearch() {
   const router = useAppRouter();
-  const [q, setQ] = useState("");
+  const params = useSearchParams();
+  const urlQ = params.get("q") ?? "";
+  const [q, setQ] = useState(urlQ);
+
+  useEffect(() => {
+    setQ(urlQ);
+  }, [urlQ]);
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
-    router.push(homeHref({ q: q.trim() }));
+    router.push(homeHref({ q: q.trim() }), { scroll: false });
+    window.setTimeout(() => {
+      document.getElementById("vitrin")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
   }
 
   return (
@@ -57,7 +67,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="font-display text-3xl leading-none">دستان</span>
           </Link>
           <div className="hidden min-w-0 flex-1 md:block">
-            <HeaderSearch />
+            <Suspense fallback={<div className="min-h-11" />}>
+              <HeaderSearch />
+            </Suspense>
           </div>
           <nav className="ms-auto flex items-center gap-2">
             <Link
@@ -74,7 +86,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           </nav>
         </div>
         <div className="mx-auto w-full max-w-6xl px-4 pb-3 md:hidden sm:px-6">
-          <HeaderSearch />
+          <Suspense fallback={<div className="min-h-11" />}>
+            <HeaderSearch />
+          </Suspense>
         </div>
       </header>
       <main>{children}</main>

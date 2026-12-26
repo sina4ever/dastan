@@ -118,13 +118,17 @@ export function ListingPage() {
       <div className="mt-4 grid items-start gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <div className="overflow-hidden rounded-3xl border border-line bg-surface">
-            <img src={listing.image} alt={listing.title} className="aspect-square w-full object-cover" />
+            <img
+              src={listing.image}
+              alt={listing.title}
+              className="aspect-video w-full object-cover sm:aspect-square"
+            />
           </div>
         </div>
 
         <div className="lg:col-span-5">
           <p className="text-sm text-moss">{categoryLabel(listing.category)}</p>
-          <h1 className="mt-2 font-display text-4xl leading-tight">{listing.title}</h1>
+          <h1 className="mt-2 font-display text-3xl leading-tight sm:text-4xl">{listing.title}</h1>
           <p className="mt-3 flex items-center gap-2 text-sm text-muted">
             <MapPin className="size-4 shrink-0" aria-hidden />
             <span>
